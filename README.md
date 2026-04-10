@@ -15,8 +15,47 @@
 ## 系统要求
 
 - Python 3.8 或更高版本
-- FFmpeg (MoviePy会自动下载)
+- FFmpeg (必需，用于音视频处理)
 - Windows/macOS/Linux
+
+### FFmpeg 安装说明
+
+本项目依赖 FFmpeg 进行音视频转换。FFmpeg 已预装在项目中，但如果您需要在其他环境部署，请参考以下安装方法：
+
+**Windows**:
+```bash
+# 使用 winget (推荐)
+winget install Gyan.FFmpeg
+
+# 或使用 chocolatey
+choco install ffmpeg
+```
+
+**macOS**:
+```bash
+# 使用 Homebrew
+brew install ffmpeg
+```
+
+**Linux **(Ubuntu/Debian)
+```bash
+sudo apt-get update
+sudo apt-get install -y ffmpeg
+```
+
+**Linux **(CentOS/RHEL)
+```bash
+sudo yum install -y ffmpeg
+# 或
+sudo dnf install -y ffmpeg
+```
+
+**验证安装**:
+```bash
+ffmpeg -version
+ffprobe -version
+```
+
 
 ## 安装步骤
 
@@ -186,7 +225,17 @@ autogen_demo/
 ## 常见问题
 
 ### Q: 转换失败，提示找不到FFmpeg？
-A: MoviePy会在首次使用时自动下载FFmpeg，请确保网络连接正常。如果问题持续，可以手动安装FFmpeg。
+A: 本项目依赖 FFmpeg 进行音视频处理。请确保系统中已正确安装 FFmpeg：
+
+**检查 FFmpeg 是否已安装：**
+```bash
+ffmpeg -version
+ffprobe -version
+```
+
+**如果未安装，请参考"系统要求"章节中的 FFmpeg 安装说明进行安装。**
+
+安装完成后，重启终端或命令行窗口，然后重新运行程序。
 
 ### Q: 转换后的音频文件很大？
 A: WAV是无损格式，文件较大是正常的。如需较小文件，建议使用MP3或AAC格式。
